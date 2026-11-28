@@ -39,3 +39,13 @@ def test_other_range_offers_button_not_saved_report():
     assert not at.exception
     assert "Saved report for this view" not in text(at)
     assert any(b.label == "Generate AI brief" for b in at.button)
+
+
+
+def test_daily_cap_blocks_live_briefs(monkeypatch):
+    """With the cap at 0, clicking the button shows the cap warning; the cap is checked before any Gemini call."""
+    monkeypatch.setenv("AI_DAILY_CAP", "0")
+    at = run((dt.date(2020, 11, 1), dt.date(2020, 11, 30)))
+    next(b for b in at.button if b.label == "Generate AI brief").click().run()
+    assert not at.exception
+    assert any("at most 0 new AI briefs a day" in w.value for w in at.warning)

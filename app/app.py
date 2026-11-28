@@ -36,8 +36,28 @@ def leaks_for(start, end, depth: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     return funnel(view), find_leaks(view, depth=depth), int(view["sessions"].sum())
 
 
+DAILY_AI_CAP = int(os.environ.get("AI_DAILY_CAP", 8))   # live Gemini briefs a day for the whole app (free quota)
+
+
+class DailyCapReached(Exception):
+    pass
+
+
+@st.cache_resource
+def _usage() -> dict:
+    """Shared by all visitors of this app instance; resets when the date changes or the app restarts."""
+    return {"day": None, "count": 0}
+
+
 @st.cache_data(show_spinner=False, ttl=24 * 3600)
 def ai_report(input_json: str) -> dict:
+    # Only runs on a cache miss, so repeated views of the same range don't count against the cap.
+    usage, today = _usage(), pd.Timestamp.now(tz="UTC").date()
+    if usage["day"] != today:
+        usage.update(day=today, count=0)
+    if usage["count"] >= DAILY_AI_CAP:
+        raise DailyCapReached
+    usage["count"] += 1
     return generate(json.loads(input_json), api_key=_api_key())
 
 
@@ -139,6 +159,11 @@ elif st.button("Generate AI brief", type="primary"):
     with st.spinner("Asking Gemini… usually 10–40 s, longer when the free tier is busy."):
         try:
             result = ai_report(json.dumps(input_data, ensure_ascii=False))
+        except DailyCapReached:
+            st.warning(f"This demo makes at most {DAILY_AI_CAP} new AI briefs a day to stay on the free tier, and "
+                       "today's are used up. The leak table above still works, and the full date range always "
+                       "shows a saved brief. Try again tomorrow.")
+            st.stop()
         except Exception as e:
             st.error(f"Gemini didn't answer ({type(e).__name__}). The free tier may be busy or out of quota: try again later.")
             st.stop()

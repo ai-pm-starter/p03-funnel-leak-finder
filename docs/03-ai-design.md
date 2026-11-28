@@ -150,6 +150,7 @@ Built Nov 26, 2026 by `scripts/build_data.py` from `sql/funnel_daily.sql` (scans
 - **Default view** (all 92 days, pairs on): shows a **saved** brief from `data/saved_report.json` instantly, with no Gemini call. It is only used when the leak table matches exactly what it was generated from.
 - **Any other view:** a "Generate AI brief" button makes one Gemini call. Results are cached for 24 h, so repeating a view is free.
 - Shows the model and the time taken. Shows a warning listing any number in the brief that isn't in the data.
+- **Daily cap:** at most 8 live briefs a day for the whole app (`AI_DAILY_CAP`), so visitors to the public demo can't use up the free Gemini quota that other projects share. After that the app explains why; the saved brief and leak table keep working.
 
 **Clear messages instead of errors:**
 - Fewer than 5,000 sessions in the range → "pick at least a week".
@@ -159,7 +160,7 @@ Built Nov 26, 2026 by `scripts/build_data.py` from `sql/funnel_daily.sql` (scans
 
 **Key:** read from Streamlit secrets when hosted (P3-09), from `.env` on the laptop.
 
-**Tests** (`tests/test_app.py`, Streamlit AppTest, no Gemini calls): default view shows the KPIs and the saved brief with 5 cards · a one-day range shows the warning · another month shows the button instead of the saved brief. With the leak tests: **7 passing**.
+**Tests** (`tests/test_app.py`, Streamlit AppTest, no Gemini calls): default view shows the KPIs and the saved brief with 5 cards · a one-day range shows the warning · another month shows the button instead of the saved brief · with the cap at 0 the button shows the cap message. With the leak tests: **8 passing**.
 
 ### Pair rule (changed Nov 26, 2026, after the P3-07 eval)
 A pair such as `mobile × referral` is shown only if it converts **at least 10% worse than its two parents predict**:
