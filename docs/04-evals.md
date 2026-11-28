@@ -1,6 +1,6 @@
 # Evals
 
-P3-07 · Nov 26, 2026 · status: **partial** (PM rubric scores still to do) · recall bar **passed** with leak finder v2
+P3-07 · Nov 26, 2026 · status: **complete** (Nov 28) · recall bar **passed** with leak finder v2 · brief-quality bar **failed** (3.6 / 5)
 
 ## Eval set
 **Planted leaks** (`evals/planted_leaks.csv`): 5 scenarios. Each takes the real 92-day funnel table and plants ONE known leak in a copy, so the planted leak has to compete with the real ones, as it would in a real shop. One leak per funnel step, a mix of single segments and pairs, from small (1,216 sessions) to large (26,824):
@@ -29,7 +29,7 @@ Run: `python evals/run_eval.py` (recall, no AI) · `python evals/run_eval.py --b
 | Planted leaks in the top 5 | ranked 1–5 overall (the old bar) | (diagnostic) | 2/5 · 2/5 |
 | False alarms | new leaks unrelated to the planted one | 0 | v1: 0 ✓ · **v2: 1 ✗** |
 | Made-up numbers | numbers in briefs not in the input | 0 | **0 ✓** (7 briefs, 35 leak cards) |
-| Brief quality | average PM rubric score | ≥ 4/5 | pending |
+| Brief quality | average *overall* rubric score, 8 briefs | ≥ 4/5 | **3.6 ✗** (scored by Claude, delegated by PM) |
 
 ## Results
 **Leak finder v1 recall** (first run, pair rule v1):
@@ -65,6 +65,30 @@ Run: `python evals/run_eval.py` (recall, no AI) · `python evals/run_eval.py --b
 - **False alarm:** `unknown × new` at checkout → payment info appears in E4 only. It is borderline on the real data, and the plant shifts the shop's average at that step enough to push it over. Logged, not tuned away.
 - **Eval bug fixed:** the eval wrote E4's pair as "returning × referral" while the finder names pairs in a fixed order ("referral × returning"), so a correct find would not have matched. Labels now use the finder's order. Under pair rule v1 the pair was missing anyway, so the v1 result stands.
 
+**Brief quality** (`evals/rubric.csv`, 8 distinct leak briefs, 1–5):
+
+| # | Leak | Specific | Grounded | Testable | Overall | Note |
+|---|---|---|---|---|---|---|
+| 1 | India · add to cart → checkout (planted) | 5 | 4 | 5 | 4 | shipping and duties for India; VPN check |
+| 2 | desktop × direct · payment → purchase (planted) | 4 | 3 | 4 | 4 | gateway errors by browser; says "shop average" |
+| 3 | new · checkout → payment info | 5 | 5 | 5 | **5** | forced sign-in, late shipping costs; guest checkout test |
+| 4 | new · view item → add to cart | 3 | 5 | 4 | 3 | generic product-page advice |
+| 5 | new · visit → view item | 3 | 5 | 4 | 3 | generic homepage advice |
+| 6 | new · add to cart → checkout | 4 | 5 | 4 | 4 | shipping estimate in cart |
+| 7 | organic · checkout → payment info | 4 | 3 | 5 | 4 | promo-code field; muddled caveat |
+| 8 | referral · checkout → payment info (E4 scenario) | 2 | 2 | 2 | **2** | vague; no metric; fallback model |
+| | **Average** | **3.75** | **4.0** | **4.1** | **3.6** | |
+
+**Who scored:** the PM delegated scoring to Claude on Nov 28. An AI scoring another AI's output tends to be generous, so each score has a written reason in the sheet; a PM re-score is welcome before launch.
+
+**What it shows:**
+- **Grounding works:** numbers are right in every brief (the number check found 0 made-up numbers), and the new-visitor caveat appears every time it should.
+- **Specificity is the gap:** causes for top-of-funnel leaks drift into generic e-commerce advice (reviews, trust badges, homepage layout) instead of tying them to the segment.
+- **Wording:** "shop average" or "storewide" used for what is actually the *rest of the shop*.
+- **Fallback model is weaker:** the only brief scored 2 came from `gemini-3.1-flash-lite`; the `gemini-3.6-flash` briefs average 3.9 overall.
+
+**Prompt v2 ideas:** require each cause to say why it hits *this* segment more than others; ban "shop average"/"storewide" and use "rest of the shop"; require the metric as "<step> conversion for <segment>"; require the first-touch caveat for channel segments; show in the app when the fallback model wrote the brief.
+
 ## Decisions
 - **Nov 26, 2026, PM: changed the main bar** from "planted leak in the top 5" to "**found, and #1 among new leaks**". The old bar penalised the tool for the real new-visitor leaks being bigger than the planted ones, which is correct ranking, not a miss. The new bar measures whether a fresh leak is detected and put first among fresh leaks. The old bar stays as a diagnostic.
 - **Result under the new bar: 3/5, still below 4/5.** The two misses are real weaknesses:
@@ -77,4 +101,4 @@ Run: `python evals/run_eval.py` (recall, no AI) · `python evals/run_eval.py --b
 |---|---|---|---|
 | Nov 26, 2026 | leak finder v1 (depth 2) | **#1 among new 3/5** · found 4/5 (+1 parent) · top-5 2/5 · 0 false alarms | 5 planted leaks, binomial thinning, seed 7 |
 | Nov 26, 2026 | leak finder v2 (pair rule: predicted from both parents) | **#1 among new 4/5 ✓** · found 5/5 · top-5 2/5 · 1 false alarm | same 5 planted leaks, seed 7 |
-| Nov 28, 2026 | prompt v1 · gemini-3.6-flash / 3.1-flash-lite | 0 made-up numbers in 7 briefs | rubric (8 briefs) pending |
+| Nov 28, 2026 | prompt v1 · gemini-3.6-flash / 3.1-flash-lite | 0 made-up numbers in 7 briefs · **rubric overall 3.6/5 ✗** | 8 briefs, scored by Claude (delegated) |
