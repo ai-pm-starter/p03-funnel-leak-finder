@@ -2,7 +2,7 @@
 
 > For growth PMs: finds where an online shop's funnel leaks, for whom, and what to test next. Statistics find the leaks; Gemini writes the brief.
 
-**Live demo:** coming in P3-09 · **PM:** Prashant · **Status:** Sprint 3, in progress
+**Live demo:** [funnel-leak-finder.streamlit.app](https://funnel-leak-finder.streamlit.app/) · **PM:** Prashant · **Status:** Sprint 3, in progress
 
 ## The problem
 Dashboards show that conversion is low, not where people leave, for whom, or what to try next. Finding one leak by hand takes days of slicing GA4 data. See [docs/01-problem.md](docs/01-problem.md).

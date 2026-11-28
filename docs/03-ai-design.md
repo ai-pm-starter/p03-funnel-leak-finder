@@ -171,3 +171,9 @@ predicted = parent A's rate × parent B's rate ÷ the shop's rate (at that step)
 - `referral × returning` with a planted drop: predicted about 59%; actual 49% → something extra is going on in this pair → **kept**.
 
 The first rule compared a pair only with a *leaking* parent. It dropped `referral × returning` because referral traffic is mostly new visitors and converts badly anyway, so the pair looked "no worse than its parent". Effect on the real data: 13 → 8 leaks. Six noisy pairs went (e.g. `desktop × organic`, `Italy × new`) and one real combination came in (`referral × new` at checkout → payment, 42.7% vs a predicted rate well above it). The top 5 and the saved AI brief stayed the same.
+
+## Deployment (P3-09)
+- **Live:** https://funnel-leak-finder.streamlit.app/ on Streamlit Community Cloud (free, no card), deployed Nov 28, 2026 from `main`, `app/app.py`, Python 3.13.
+- **Secrets:** `GEMINI_API_KEY` and `GEMINI_MODEL` in the app's Streamlit secrets only, never in the repo.
+- **Checked Nov 28:** opens without signing in; KPIs (360,129 sessions, $362.2k), funnel, 8 leaks and the saved AI brief all show. Every push to `main` redeploys.
+- **Free-tier limits:** the app sleeps after a few days without visitors and wakes on the next visit (about 30 s). At most 8 live AI briefs a day.
