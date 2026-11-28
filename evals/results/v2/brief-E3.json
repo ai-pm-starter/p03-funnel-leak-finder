@@ -1,0 +1,265 @@
+{
+ "input": {
+  "shop": "Google Merchandise Store (Google's online shop for branded merchandise), GA4 sample data, revenue in USD",
+  "date_range": "2020-11-01 to 2021-01-31",
+  "funnel": [
+   {
+    "step": "visit",
+    "sessions": "360,129"
+   },
+   {
+    "step": "view item",
+    "sessions": "77,318",
+    "of_previous_step": "21.5%"
+   },
+   {
+    "step": "add to cart",
+    "sessions": "20,338",
+    "of_previous_step": "26.3%"
+   },
+   {
+    "step": "checkout",
+    "sessions": "10,712",
+    "of_previous_step": "52.7%"
+   },
+   {
+    "step": "payment info",
+    "sessions": "6,546",
+    "of_previous_step": "61.1%"
+   },
+   {
+    "step": "purchase",
+    "sessions": "4,645",
+    "of_previous_step": "71.0%"
+   }
+  ],
+  "leaks": [
+   {
+    "id": "L1",
+    "segment": "new",
+    "segment_type": "visitor",
+    "step": "checkout → payment info",
+    "segment_conversion": "43.7%",
+    "rest_of_shop_conversion": "81.5%",
+    "sessions_entering_step": "5,775",
+    "segment_share_of_all_visits": "72.5%",
+    "lost_purchases": "1,477",
+    "lost_revenue": "$101.7k"
+   },
+   {
+    "id": "L2",
+    "segment": "new",
+    "segment_type": "visitor",
+    "step": "view item → add to cart",
+    "segment_conversion": "22.3%",
+    "rest_of_shop_conversion": "34.7%",
+    "sessions_entering_step": "52,232",
+    "segment_share_of_all_visits": "72.5%",
+    "lost_purchases": "948",
+    "lost_revenue": "$65.3k"
+   },
+   {
+    "id": "L3",
+    "segment": "new",
+    "segment_type": "visitor",
+    "step": "visit → view item",
+    "segment_conversion": "20.0%",
+    "rest_of_shop_conversion": "25.4%",
+    "sessions_entering_step": "261,238",
+    "segment_share_of_all_visits": "72.5%",
+    "lost_purchases": "460",
+    "lost_revenue": "$31.6k"
+   },
+   {
+    "id": "L4",
+    "segment": "new",
+    "segment_type": "visitor",
+    "step": "add to cart → checkout",
+    "segment_conversion": "49.6%",
+    "rest_of_shop_conversion": "56.8%",
+    "sessions_entering_step": "11,644",
+    "segment_share_of_all_visits": "72.5%",
+    "lost_purchases": "248",
+    "lost_revenue": "$17.1k"
+   },
+   {
+    "id": "L5",
+    "segment": "India",
+    "segment_type": "country",
+    "step": "add to cart → checkout",
+    "segment_conversion": "32.2%",
+    "rest_of_shop_conversion": "54.7%",
+    "sessions_entering_step": "1,874",
+    "segment_share_of_all_visits": "9.4%",
+    "lost_purchases": "173",
+    "lost_revenue": "$14.4k"
+   }
+  ]
+ },
+ "result": {
+  "report": {
+   "summary": "Start with L1 because it represents the highest lost revenue ($101.7k) and features actionable checkout friction for first-time buyers. Next, prioritize L5 due to high confidence in clear country-specific payment and shipping friction, followed by L2, L3, and L4 based on impact and effort.",
+   "leaks": [
+    {
+     "id": "L1",
+     "headline": "New visitors convert at checkout to payment info at 43.7%, much lower than the rest of the shop.",
+     "what_is_happening": "With 5,775 sessions entering this step, new visitors convert at 43.7% compared to 81.5% for the rest of the shop. This gap leads to 1,477 lost purchases and $101.7k in lost revenue.",
+     "likely_causes": [
+      {
+       "cause": "Forced account creation friction",
+       "why_this_segment": "First-time visitors do not have saved credentials or account history, making account prompts or registration barriers a major roadblock."
+      },
+      {
+       "cause": "Late display of shipping and return rules",
+       "why_this_segment": "New visitors lack prior experience with delivery terms, causing them to abandon when reaching payment setup without clear shipping costs."
+      }
+     ],
+     "what_to_check": [
+      "Review session recordings for new visitors at checkout to identify input errors or account prompt abandonments.",
+      "Analyze a report comparing guest checkout conversion versus account registration drop-off for new visitors."
+     ],
+     "experiments": [
+      {
+       "name": "Guest Checkout Transparency Optimization",
+       "hypothesis": "If we offer an prominent guest checkout path with early shipping transparency, then conversion will increase because first-time buyers avoid forced account creation friction.",
+       "metric": "checkout → payment info conversion for new"
+      }
+     ],
+     "confidence": {
+      "level": "high",
+      "reason": "This leak accounts for the largest lost revenue ($101.7k) with direct, addressable checkout friction for new visitors."
+     },
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent and the lost revenue is an upper bound."
+    },
+    {
+     "id": "L2",
+     "headline": "New visitors move from view item to add to cart at 22.3%, lower than the rest of the shop.",
+     "what_is_happening": "Across 52,232 sessions, new visitors convert at 22.3% while the rest of the shop converts at 34.7%. This results in 948 lost purchases and $65.3k in lost revenue.",
+     "likely_causes": [
+      {
+       "cause": "Lack of immediate trust cues on product pages",
+       "why_this_segment": "First-time visitors have no experience with the store and require explicit trust indicators like store policies before adding items to cart."
+      },
+      {
+       "cause": "Uncertainty around shipping timelines and costs",
+       "why_this_segment": "New visitors do not know standard delivery expectations, leading to drop-off while inspecting item details."
+      }
+     ],
+     "what_to_check": [
+      "Filter session recordings for new visitors on product pages who scroll without clicking add to cart.",
+      "Review a product page engagement report comparing new visitor scroll depth and interaction rates to the rest of the shop."
+     ],
+     "experiments": [
+      {
+       "name": "Product Page Trust & Shipping Transparency",
+       "hypothesis": "If we display clear trust badges and shipping estimates on product pages, then new visitors will add items to cart more frequently because initial buying hesitations are resolved.",
+       "metric": "view item → add to cart conversion for new"
+      }
+     ],
+     "confidence": {
+      "level": "high",
+      "reason": "High session volume (52,232) and substantial lost revenue ($65.3k) back targeted product page trust improvements."
+     },
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent and the lost revenue is an upper bound."
+    },
+    {
+     "id": "L3",
+     "headline": "New visitors convert from visit to view item at 20.0%, lower than the rest of the shop.",
+     "what_is_happening": "Out of 261,238 entering sessions, new visitors achieve a 20.0% conversion compared to 25.4% for the rest of the shop, costing 460 lost purchases and $31.6k in lost revenue.",
+     "likely_causes": [
+      {
+       "cause": "Landing page relevance and navigation confusion",
+       "why_this_segment": "First-time visitors entering on broad landing pages often do not know the store catalog structure or where to start browsing."
+      },
+      {
+       "cause": "Unclear store value proposition above the fold",
+       "why_this_segment": "New visitors need immediate visual clarity on product offerings compared to returning visitors who navigate directly to specific items."
+      }
+     ],
+     "what_to_check": [
+      "Check top entry landing pages for new visitors to measure hero banner click-through rates and bounce rates.",
+      "Analyze session recordings of new visitors landing on the homepage to observe initial navigation paths."
+     ],
+     "experiments": [
+      {
+       "name": "Homepage Category Spotlight",
+       "hypothesis": "If we feature top product categories clearly above the fold, then new visitors will navigate to product pages faster because category discovery is simplified.",
+       "metric": "visit → view item conversion for new"
+      }
+     ],
+     "confidence": {
+      "level": "medium",
+      "reason": "Large session volume (261,238) yields $31.6k in lost revenue, though broad top-of-funnel intent limits conversion upside."
+     },
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent and the lost revenue is an upper bound."
+    },
+    {
+     "id": "L4",
+     "headline": "New visitors transition from cart to checkout at 49.6%, lower than the rest of the shop.",
+     "what_is_happening": "For 11,644 sessions, new visitors convert at 49.6% while the rest of the shop converts at 56.8%. This gap accounts for 248 lost purchases and $17.1k in lost revenue.",
+     "likely_causes": [
+      {
+       "cause": "Unexpected total costs or missing tax estimates in cart",
+       "why_this_segment": "New visitors are unfamiliar with standard shipping fees and abandon when total costs are not estimated before checkout."
+      },
+      {
+       "cause": "Insufficient cart drawer security indicators",
+       "why_this_segment": "First-time shoppers need explicit reassurance regarding order safety and policies before initiating checkout."
+      }
+     ],
+     "what_to_check": [
+      "Examine session recordings of new visitors who open the cart drawer but do not click checkout.",
+      "Review an analytics report on cart abandonment rates for new visitors by order total threshold."
+     ],
+     "experiments": [
+      {
+       "name": "Cart Drawer Fee Transparency",
+       "hypothesis": "If we display estimated shipping charges and security guarantees inside the cart, then new visitors will proceed to checkout at higher rates because price transparency builds confidence.",
+       "metric": "add to cart → checkout conversion for new"
+      }
+     ],
+     "confidence": {
+      "level": "medium",
+      "reason": "Moderate lost revenue ($17.1k) across 11,644 sessions with clear opportunities to improve cart messaging."
+     },
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent and the lost revenue is an upper bound."
+    },
+    {
+     "id": "L5",
+     "headline": "Visitors from India convert from cart to checkout at 32.2%, much lower than the rest of the shop.",
+     "what_is_happening": "In 1,874 sessions entering from India, conversion is 32.2% compared to 54.7% for the rest of the shop, leading to 173 lost purchases and $14.4k in lost revenue.",
+     "likely_causes": [
+      {
+       "cause": "High international shipping charges or duties at checkout step",
+       "why_this_segment": "Shoppers from India face substantial cross-border delivery fees that cause cart abandonment when revealed."
+      },
+      {
+       "cause": "Missing local currency conversion or preferred payment methods",
+       "why_this_segment": "Visitors in India expect local payment options or clear currency formatting before starting checkout."
+      }
+     ],
+     "what_to_check": [
+      "Review a report on cart conversion rates for visitors from India filtered by device type and cart total.",
+      "Test the cart to checkout flow using an Indian IP address to inspect local currency and shipping displays."
+     ],
+     "experiments": [
+      {
+       "name": "India Localized Cart & Shipping Notice",
+       "hypothesis": "If we display clear international shipping estimates and currency info in cart for visitors from India, then cart to checkout conversion will increase because unexpected costs are reduced.",
+       "metric": "add to cart → checkout conversion for India"
+      }
+     ],
+     "confidence": {
+      "level": "high",
+      "reason": "Strong regional specificity allows targeted fixes for payment and delivery friction, despite lower absolute revenue loss ($14.4k)."
+     },
+     "caveat": "none"
+    }
+   ]
+  },
+  "unverified": [],
+  "seconds": 129.9,
+  "model": "gemini-3.6-flash",
+  "prompt": "v2"
+ }
+}

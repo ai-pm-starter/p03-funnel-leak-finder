@@ -2,7 +2,7 @@
 
 - **Complexity level:** chain. Fixed steps: funnel tables → leak finder (statistics) → Gemini report. No agent.
 - **Model(s) and why:** `gemini-3.6-flash` (free tier, same as P1 and P2), with `gemini-3.1-flash-lite` as fallback when it is overloaded. One call covers the top 5 leaks.
-- **Prompt(s):** `prompts/v1-leak-report.md` (P3-05)
+- **Prompt(s):** `prompts/v2-leak-report.md` (default since Nov 28) · `prompts/v1-leak-report.md` (P3-05). Comparison in `docs/04-evals.md`.
 - **Tools the model can call:** none. It only writes a report from the leak table it is given.
 - **Guardrails:** the model gets computed numbers, never raw events, and must not invent numbers. The P3-07 eval checks every number in the report.
 - **Human-in-the-loop:** the PM reads the report and decides what to test.

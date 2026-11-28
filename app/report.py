@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-PROMPT = ROOT / "prompts" / "v1-leak-report.md"
+PROMPT_VERSION = "v2"   # default (v2 since Nov 28: segment-specific causes); override with the PROMPT_VERSION env var or generate(prompt_version=...)
 TOP_N = 5
 SHOP = "Google Merchandise Store (Google's online shop for branded merchandise), GA4 sample data, revenue in USD"
 
@@ -79,7 +79,8 @@ FALLBACK_MODEL = "gemini-3.1-flash-lite"     # free tier, fast; used when the ma
 CALL_TIMEOUT_S = 90                         # one call normally takes 10–30 s; give up on a hung call
 
 
-def generate(data: dict, model: str | None = None, api_key: str | None = None, retries: int = 2) -> dict:
+def generate(data: dict, model: str | None = None, api_key: str | None = None, retries: int = 2,
+             prompt_version: str | None = None) -> dict:
     """Call Gemini once for all top leaks. Returns {'report', 'unverified', 'seconds', 'model'}.
 
     On 'overloaded' (503) or a bad JSON reply it retries with 10 s, then 20 s waits, then tries the fallback
@@ -93,7 +94,8 @@ def generate(data: dict, model: str | None = None, api_key: str | None = None, r
                           http_options=types.HttpOptions(timeout=CALL_TIMEOUT_S * 1000))
     main = model or os.environ.get("GEMINI_MODEL") or "gemini-3.6-flash"
     fallback = os.environ.get("GEMINI_FALLBACK_MODEL") or FALLBACK_MODEL
-    prompt = PROMPT.read_text() + "\n\nINPUT:\n" + json.dumps(data, ensure_ascii=False, indent=1)
+    pv = prompt_version or os.environ.get("PROMPT_VERSION") or PROMPT_VERSION
+    prompt = (ROOT / "prompts" / f"{pv}-leak-report.md").read_text() + "\n\nINPUT:\n" + json.dumps(data, ensure_ascii=False, indent=1)
     config = types.GenerateContentConfig(temperature=0.2, response_mime_type="application/json")
     t0, last = time.time(), None
     for m in dict.fromkeys([main, fallback]):          # main first, fallback once (no duplicates)
@@ -102,7 +104,7 @@ def generate(data: dict, model: str | None = None, api_key: str | None = None, r
                 resp = client.models.generate_content(model=m, contents=prompt, config=config)
                 report = json.loads(resp.text)
                 return {"report": report, "unverified": unverified_numbers(report, data),
-                        "seconds": round(time.time() - t0, 1), "model": m}
+                        "seconds": round(time.time() - t0, 1), "model": m, "prompt": pv}
             except errors.ClientError as e:            # 4xx: no point retrying the same model
                 if getattr(e, "code", None) == 429 and m != fallback:
                     last = e                           # this model's daily quota is used up: try the fallback,

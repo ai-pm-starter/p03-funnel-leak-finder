@@ -98,167 +98,168 @@
  },
  "result": {
   "report": {
-   "summary": "Start by addressing L1 immediately, as it drives the largest revenue loss of $104.6k at the checkout to payment info step for new visitors. Next, focus on L2 ($67.5k lost revenue) and L3 ($32.7k lost revenue) to resolve early-funnel drop-offs for first-time shoppers. Finally, address L4 ($18.4k lost revenue) and L5 ($12.0k lost revenue) to capture remaining checkout optimizations.",
+   "summary": "The PM should prioritize leak L1 ($104.6k lost revenue) first, as new visitors face severe friction moving from checkout to payment info where lack of saved details hits hardest. Next, work on L2 ($67.5k lost revenue) to improve product-to-cart conversion by building trust for first-time visitors. Finally, address L3, L4, and L5 to resolve remaining navigation and checkout drop-offs across new and organic visitors.",
    "leaks": [
     {
      "id": "L1",
-     "headline": "New visitors convert at 43.9% from checkout to payment info, lower than the rest of the shop.",
-     "what_is_happening": "For 5,976 sessions entering this step, new visitors convert at 43.9% compared to 81.7% for the rest of the shop. This gap leads to 1,530 lost purchases and $104.6k in lost revenue.",
+     "headline": "New visitors convert at 43.9% from checkout to payment info, much lower than the rest of the shop's 81.7%.",
+     "what_is_happening": "Out of 5,976 sessions entering checkout, new visitors convert to payment info at 43.9% compared to 81.7% for the rest of the shop. This gap results in 1,530 lost purchases and $104.6k in lost revenue.",
      "likely_causes": [
       {
-       "cause": "Forced account creation or mandatory registration prompt at checkout.",
-       "why_plausible": "First-time visitors who are forced to create an account before entering payment details often abandon checkout."
+       "cause": "Account creation friction and form fields",
+       "why_this_segment": "New visitors have no saved account, address, or payment credentials, making manual form entry far more burdensome for them than for returning visitors."
       },
       {
-       "cause": "Unexpected shipping fees revealed at the payment entry step.",
-       "why_plausible": "New shoppers seeing calculated shipping costs for the first time may drop out before submitting payment info."
+       "cause": "Unexpected shipping and tax calculation at checkout",
+       "why_this_segment": "First-time visitors do not yet know the shop's shipping policies or fees, leading to drop-off when final costs appear during checkout."
       }
      ],
      "what_to_check": [
-      "Run a conversion report comparing guest checkout users against account creation users during checkout.",
-      "Watch session recordings of new visitors dropping off between checkout and payment info to observe form friction."
+      "Filter session recordings of new visitors on the checkout page to identify drop-offs at mandatory account creation steps.",
+      "Review conversion rates for new visitors who use express guest checkout versus standard account registration."
      ],
      "experiments": [
       {
-       "name": "Prominent Guest Checkout",
-       "hypothesis": "If we display a prominent guest checkout option, then checkout → payment info conversion for new visitors will increase, because first-time buyers avoid account creation friction.",
+       "name": "Streamlined Express Guest Checkout",
+       "hypothesis": "If we offer prominent express wallet buttons and simplified guest checkout for new visitors, then checkout → payment info conversion for new visitors will increase, because first-time buyers can avoid lengthy account setup forms.",
        "metric": "checkout → payment info conversion for new visitors"
       }
      ],
      "confidence": {
       "level": "high",
-      "reason": "L1 represents the highest financial loss ($104.6k) with a large conversion gap between 43.9% and 81.7%."
+      "reason": "This leak accounts for the largest lost revenue ($104.6k) and addresses actionable onboarding friction unique to first-time visitors."
      },
-     "caveat": "Since returning visitors almost always convert better than new ones due to higher intent, part of this gap is intent, so the lost revenue is an upper bound."
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent, making the lost revenue an upper bound."
     },
     {
      "id": "L2",
-     "headline": "New visitors convert at 22.3% from view item to add to cart, underperforming the rest of the shop.",
-     "what_is_happening": "Out of 52,232 sessions reaching product views, new visitors convert at 22.3% versus 34.7% for the rest of the shop. This bottleneck causes 987 lost purchases and $67.5k in lost revenue.",
+     "headline": "New visitors add products to cart at 22.3%, well below the rest of the shop's 34.7% rate.",
+     "what_is_happening": "For 52,232 sessions viewing items, new visitors convert to add to cart at 22.3% versus 34.7% for the rest of the shop. This represents 987 lost purchases and $67.5k in lost revenue.",
      "likely_causes": [
       {
-       "cause": "Lack of visible product reviews or trust badges on item pages.",
-       "why_plausible": "First-time visitors unfamiliar with the brand need social proof before adding products to their cart."
+       "cause": "Lack of trust and brand familiarity on product pages",
+       "why_this_segment": "New visitors do not have prior experience with the shop, making them hesitant to add items to cart without explicit social proof or return assurances."
       },
       {
-       "cause": "Unclear sizing details, specifications, or stock availability.",
-       "why_plausible": "New shoppers who cannot quickly confirm product details will refrain from adding items to cart."
+       "cause": "Uncertainty regarding shipping rates and delivery times",
+       "why_this_segment": "First-time visitors do not know standard shipping fees or delivery timelines, causing hesitation before adding products to cart."
       }
      ],
      "what_to_check": [
-      "Check product page add-to-cart conversion rates segmented by new versus returning visitors.",
-      "Review mobile and desktop product detail pages to test page load speed and clarity of the add-to-cart button."
+      "Analyze session recordings of new visitors on product pages to check if they seek out shipping info before abandoning.",
+      "Compare add to cart rates for new visitors on product pages with customer reviews versus those without."
      ],
      "experiments": [
       {
-       "name": "Product Page Trust Badges and Reviews",
-       "hypothesis": "If we display star ratings and money-back guarantees near the add-to-cart button, then view item → add to cart conversion for new visitors will increase, because first-time buyers gain trust in the product.",
+       "name": "Product Page Trust and Shipping Badges",
+       "hypothesis": "If we display clear return policies, delivery estimates, and review scores near the add to cart button, then view item → add to cart conversion for new visitors will increase, because first-time shoppers get the reassurance needed to proceed.",
        "metric": "view item → add to cart conversion for new visitors"
       }
      ],
      "confidence": {
       "level": "high",
-      "reason": "L2 impacts a large volume of 52,232 sessions resulting in $67.5k in lost revenue."
+      "reason": "High financial impact ($67.5k) combined with clear, highly testable trust signals on product pages for first-time visitors."
      },
-     "caveat": "Since returning visitors almost always convert better than new ones due to higher intent, part of this gap is intent, so the lost revenue is an upper bound."
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent, making the lost revenue an upper bound."
     },
     {
      "id": "L3",
-     "headline": "New visitors convert at 20.0% from visit to view item, lagging behind the rest of the shop.",
-     "what_is_happening": "Across 261,238 sessions, new visitors convert from visit to view item at 20.0% compared to 25.4% for the rest of the shop. This gap generates 478 lost purchases and $32.7k in lost revenue.",
+     "headline": "New visitors move from visit to viewing items at 20.0%, compared to 25.4% for the rest of the shop.",
+     "what_is_happening": "Out of 261,238 entering sessions, new visitors reach item views at 20.0% while the rest of the shop reaches 25.4%. This accounts for 478 lost purchases and $32.7k in lost revenue.",
      "likely_causes": [
       {
-       "cause": "Generic homepage layout that fails to surface popular products.",
-       "why_plausible": "First-time visitors arriving on the homepage need clear visual cues to navigate to specific item pages."
+       "cause": "Landing page orientation and category navigation confusion",
+       "why_this_segment": "New visitors arriving on general entry pages are unfamiliar with the store catalog and require direct guidance to find relevant products."
       },
       {
-       "cause": "Mismatch between acquisition landing pages and initial user expectations.",
-       "why_plausible": "New traffic entering top-of-funnel pages may bounce if product categories are not immediately visible."
+       "cause": "Unclear value proposition on initial entry",
+       "why_this_segment": "First-time visitors who enter on non-product pages may not immediately grasp what merchandise is offered compared to returning users who know what they want."
       }
      ],
      "what_to_check": [
-      "Review landing page click-through rates to product pages for new visitors across top traffic channels.",
-      "Test homepage category navigation on mobile devices to evaluate visual clarity for first-time users."
+      "Examine bounce rates for new visitors across top entry pages and landing banners.",
+      "Review site search usage by new visitors on entry pages to identify unfulfilled product queries."
      ],
      "experiments": [
       {
-       "name": "Featured Product Category Grid",
-       "hypothesis": "If we feature top-selling product categories directly on the main landing page, then visit → view item conversion for new visitors will increase, because first-time visitors can quickly locate relevant items.",
+       "name": "Curated Category Highlights for New Visitors",
+       "hypothesis": "If we display high-converting product categories and popular merchandise banners on landing pages for new visitors, then visit → view item conversion for new visitors will increase, because first-time visitors can quickly discover top products.",
        "metric": "visit → view item conversion for new visitors"
       }
      ],
      "confidence": {
       "level": "medium",
-      "reason": "Although session volume is high at 261,238, the overall revenue opportunity is $32.7k due to early-funnel drop-off."
+      "reason": "Moderate lost revenue ($32.7k) with potential intent dilution at the very top of the sales funnel."
      },
-     "caveat": "Since returning visitors almost always convert better than new ones due to higher intent, part of this gap is intent, so the lost revenue is an upper bound."
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent, making the lost revenue an upper bound."
     },
     {
      "id": "L4",
-     "headline": "New visitors convert at 51.3% from add to cart to checkout, trailing the rest of the shop.",
-     "what_is_happening": "For 11,644 sessions entering this step, new visitors convert at 51.3% compared to 59.1% for the rest of the shop. This leakage leads to 269 lost purchases and $18.4k in lost revenue.",
+     "headline": "New visitors proceed from cart to checkout at 51.3%, lower than 59.1% for the rest of the shop.",
+     "what_is_happening": "Across 11,644 sessions in the cart, new visitors convert to checkout at 51.3% compared to 59.1% for the rest of the shop. This gap leads to 269 lost purchases and $18.4k in lost revenue.",
      "likely_causes": [
       {
-       "cause": "Lack of shipping cost estimates or free shipping thresholds inside the cart.",
-       "why_plausible": "First-time visitors adding items to cart abandon before checkout if final costs remain uncertain."
+       "cause": "Cart total ambiguity regarding estimated taxes and shipping",
+       "why_this_segment": "New visitors use the cart page to evaluate full order costs because they do not know baseline shipping fees yet."
       },
       {
-       "cause": "Unclear or low-contrast checkout call-to-action button in the cart drawer.",
-       "why_plausible": "New users navigating the store layout for the first time may miss the button to proceed to checkout."
+       "cause": "Unclear payment options before starting checkout",
+       "why_this_segment": "First-time shoppers are unsure if their preferred local payment methods or wallets are accepted before entering checkout."
       }
      ],
      "what_to_check": [
-      "Analyze cart page abandonment reports specifically for first-time visitors.",
-      "Examine session recordings of cart views where new visitors do not click the checkout button."
+      "Check session recordings in the cart to see if new visitors abandon after attempting to calculate shipping.",
+      "Compare cart abandonment rates for new visitors between cart drawer modals and dedicated cart pages."
      ],
      "experiments": [
       {
-       "name": "Free Shipping Progress Bar in Cart",
-       "hypothesis": "If we show a free shipping threshold progress bar in the cart, then add to cart → checkout conversion for new visitors will increase, because transparent savings incentives encourage starting checkout.",
+       "name": "Upfront Shipping Calculator and Payment Icons in Cart",
+       "hypothesis": "If we display shipping calculators and supported payment method icons directly in the cart, then add to cart → checkout conversion for new visitors will increase, because first-time buyers gain full cost and payment clarity before committing to checkout.",
        "metric": "add to cart → checkout conversion for new visitors"
       }
      ],
      "confidence": {
       "level": "medium",
-      "reason": "L4 accounts for $18.4k in lost revenue across 11,644 sessions."
+      "reason": "Smaller lost revenue ($18.4k), but provides straightforward UX fixes for cart transparency for new users."
      },
-     "caveat": "Since returning visitors almost always convert better than new ones due to higher intent, part of this gap is intent, so the lost revenue is an upper bound."
+     "caveat": "Returning visitors almost always convert better because many already intend to buy, so part of the gap is intent, making the lost revenue an upper bound."
     },
     {
      "id": "L5",
-     "headline": "Organic first-touch visitors convert at 56.8% from checkout to payment info, lower than the shop average.",
-     "what_is_happening": "Among 3,412 sessions, organic first-touch visitors convert at 56.8% from checkout to payment info versus 63.4% for the rest of the shop. This results in 156 lost purchases and $12.0k in lost revenue.",
+     "headline": "Organic visitors convert from checkout to payment info at 56.8%, trailing the rest of the shop at 63.4%.",
+     "what_is_happening": "Out of 3,412 sessions entering checkout, organic channel visitors reach payment info at 56.8% compared to 63.4% for the rest of the shop. This gap results in 156 lost purchases and $12.0k in lost revenue.",
      "likely_causes": [
       {
-       "cause": "Prominent promo code field prompting users to leave checkout.",
-       "why_plausible": "Organic search visitors arriving at checkout may exit the site to search external pages for discount codes."
+       "cause": "High proportion of first-time visitors in organic traffic",
+       "why_this_segment": "Visitors originating from organic search are frequently first-time visitors who lack saved account details and address information at checkout."
       },
       {
-       "cause": "Missing payment security badges for users discovering the store via search.",
-       "why_plausible": "First-touch organic visitors who lack brand awareness need extra security assurances before entering payment details."
+       "cause": "Informational search intent vs transaction friction",
+       "why_this_segment": "Users arriving via search queries may reach checkout with unanswered questions about product specifications or store guarantees."
       }
      ],
      "what_to_check": [
-      "Check checkout drop-off rates for organic search landing traffic.",
-      "Inspect session recordings of organic users at the checkout step to see if they highlight or copy text from discount code inputs."
+      "Review top organic entry landing pages to see which queries lead to checkout drop-offs.",
+      "Segment organic checkout sessions by device type to evaluate mobile form completion issues."
      ],
      "experiments": [
       {
-       "name": "Collapsed Promo Code Field",
-       "hypothesis": "If we collapse the promo code input behind a text link during checkout, then checkout → payment info conversion for organic visitors will increase, because shoppers will not leave the checkout flow to look for coupons.",
-       "metric": "checkout → payment info conversion for organic visitors"
+       "name": "Reassurance Callouts for Organic Checkout",
+       "hypothesis": "If we include explicit money-back guarantee badges and key product assurances during checkout, then checkout → payment info conversion for organic will increase, because search visitors gain confidence to finalize their purchase.",
+       "metric": "checkout → payment info conversion for organic"
       }
      ],
      "confidence": {
-      "level": "low",
-      "reason": "L5 has the smallest financial impact among identified leaks at $12.0k in lost revenue."
+      "level": "medium",
+      "reason": "Lowest lost revenue ($12.0k), though addressing organic search expectations is a straightforward optimization."
      },
-     "caveat": "Channel indicates how the user first arrived at the shop, so attribution reflects intent differences inherent to organic search acquisition."
+     "caveat": "Channel means how the user first arrived at the shop, not how they arrived in this session."
     }
    ]
   },
   "unverified": [],
-  "seconds": 484.6,
-  "model": "gemini-3.6-flash"
+  "seconds": 129.4,
+  "model": "gemini-3.6-flash",
+  "prompt": "v2"
  }
 }
